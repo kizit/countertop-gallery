@@ -50,12 +50,14 @@ class Check(unittest.TestCase):
 
     def test_theme_new_settings_and_category(self):
         v = {"fontBody": "Nunito", "fontDisplay": "Bebas Neue", "surface": "Glass", "shape": "Soft", "density": "Roomy", "bg": "Gradient",
-             "gradient": "Forest", "texture": "Dots", "textColor": "", "bigColor": "#ffcc00", "tint": "", "tintAmt": 99, "themeWins": True,
+             "gradient": "Forest", "texture": "Dots", "textColor": "", "bigColor": "#ffcc00", "track": "#445566", "scrim": "", "tint": "", "tintAmt": 99, "themeWins": True,
              "wallpaper": "w-abc", "album": "family"}
         out = g.check(dict(THEME, values=v, category="Cozy"))
         self.assertEqual(out["category"], "Cozy")
         self.assertEqual(out["values"]["tintAmt"], 60)
         self.assertEqual(out["values"]["bigColor"], "#ffcc00")
+        self.assertEqual(out["values"]["track"], "#445566")
+        self.assertEqual(out["values"]["scrim"], "")
         self.assertNotIn("wallpaper", out["values"])          # stays on the maker's Countertop
         self.assertNotIn("album", out["values"])
         self.assertNotIn("category", g.check(dict(THEME, category="Spicy")))

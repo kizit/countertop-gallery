@@ -45,6 +45,8 @@ LOOK = {
     "fx": ("choice", ["On", "Off"]),
     "textColor": ("color", True),                                          # True: may be empty (automatic)
     "bigColor": ("color", True),
+    "track": ("color", True),                                              # empty: derived from the text
+    "scrim": ("color", True),                                              # empty: black
     "themeWins": ("bool",),
     "fontBody": ("choice", ["System", "Nunito", "Outfit", "Space Grotesk", "Fraunces"]),
     "fontDisplay": ("choice", ["Default", "System", "Outfit", "Bebas Neue", "DM Serif Display", "Fraunces", "JetBrains Mono", "Nunito", "Space Grotesk"]),
