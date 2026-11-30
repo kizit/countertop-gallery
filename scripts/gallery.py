@@ -43,6 +43,7 @@ LOOK = {
     "bgColor": ("color",),
     "dim": ("int", 0, 80),
     "fx": ("choice", ["On", "Off"]),
+    "icons": ("choice", ["Emoji", "Simple symbols", "Line", "Accent line", "Selective color", "No emoji"]),      # the icon style the theme recommends; a person's own choice still wins
     "textColor": ("color", True),                                          # True: may be empty (automatic)
     "bigColor": ("color", True),
     "track": ("color", True),                                              # empty: derived from the text
