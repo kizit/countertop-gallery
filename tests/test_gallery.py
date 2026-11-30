@@ -66,6 +66,13 @@ class Check(unittest.TestCase):
             with self.assertRaises(g.Bad):
                 g.check(dict(THEME, values=bad))
 
+    def test_theme_icon_recommendation(self):
+        for ok in ("Emoji", "Simple symbols", "Line", "Accent line", "Selective color", "No emoji"):
+            self.assertEqual(g.check(dict(THEME, values={"icons": ok}))["values"], {"icons": ok})
+        for bad in ("Follow theme", "Color", "<svg>", ""):      # "Follow theme" is a person's setting, not something a theme can recommend
+            with self.assertRaises(g.Bad):
+                g.check(dict(THEME, values={"icons": bad}))
+
     def test_theme_bad_value(self):
         with self.assertRaises(g.Bad):
             g.check(dict(THEME, values={"accent": "url(x)"}))
