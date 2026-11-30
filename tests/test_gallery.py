@@ -73,6 +73,13 @@ class Check(unittest.TestCase):
             with self.assertRaises(g.Bad):
                 g.check(dict(THEME, values={"icons": bad}))
 
+    def test_theme_tile_style_family(self):
+        for ok in ("Standard", "Editorial", "Instrument"):
+            self.assertEqual(g.check(dict(THEME, values={"tileStyle": ok}))["values"], {"tileStyle": ok})
+        for bad in ("Follow theme", "Serif", "<svg>", ""):
+            with self.assertRaises(g.Bad):
+                g.check(dict(THEME, values={"tileStyle": bad}))
+
     def test_theme_bad_value(self):
         with self.assertRaises(g.Bad):
             g.check(dict(THEME, values={"accent": "url(x)"}))
