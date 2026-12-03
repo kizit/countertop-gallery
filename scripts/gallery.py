@@ -55,7 +55,7 @@ LOOK = {
     "surface": ("choice", ["Classic", "Flat", "Soft", "Outline", "Glass"]),
     "shape": ("choice", ["Square", "Rounded", "Soft"]),
     "density": ("choice", ["Compact", "Normal", "Roomy"]),
-    "gradient": ("choice", ["Dusk", "Ember", "Forest", "Ocean", "Slate", "Sand", "Mist", "Blush"]),
+    "gradient": ("choice", ["Dusk", "Ember", "Forest", "Ocean", "Slate", "Sand", "Mist", "Blush", "Dusk hills"]),
     "texture": ("choice", ["Paper", "Linen", "Grid", "Dots", "Stripes"]),
     "tint": ("color", True),
     "tintAmt": ("int", 0, 60),
